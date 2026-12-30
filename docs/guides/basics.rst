@@ -150,3 +150,24 @@ Now that you understand the basic concepts, you can:
 - Learn about :doc:`advanced` concepts
 - Explore :doc:`mcp` integration
 - Check out the :doc:`../examples/index`
+
+Using an OpenAI-compatible chat endpoint
+----------------------------------------
+
+Pass the API root to the client when you create it. Include the server's
+API prefix, such as ``/v1``. The SDK adds the chat completions path.
+
+.. code-block:: python
+
+   from python_a2a import OpenAIA2AClient
+
+   client = OpenAIA2AClient(
+       api_key="local",
+       base_url="http://localhost:8000/v1",
+       model="team/chat",
+   )
+   print(client.ask("What can you help with?"))
+
+Use a non-empty placeholder only for a local server that needs no
+authentication. Otherwise use a key for the chosen endpoint. Omit
+``base_url`` to keep the OpenAI SDK's endpoint settings.

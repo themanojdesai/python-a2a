@@ -32,6 +32,7 @@ class OpenAIA2AClient(BaseA2AClient):
         temperature: float = 0.7,
         system_prompt: Optional[str] = None,
         functions: Optional[List[Dict[str, Any]]] = None,
+        base_url: Optional[str] = None,
     ):
         """
         Initialize the OpenAI A2A client
@@ -42,6 +43,7 @@ class OpenAIA2AClient(BaseA2AClient):
             temperature: Generation temperature (default: 0.7)
             system_prompt: Optional system prompt for all conversations
             functions: Optional list of function definitions for function calling
+            base_url: Optional OpenAI-compatible API root, including the API prefix
 
         Raises:
             A2AImportError: If the openai package is not installed
@@ -62,7 +64,10 @@ class OpenAIA2AClient(BaseA2AClient):
         # Initialize OpenAI client only if the API key is provided
         if api_key:
             try:
-                self.client = OpenAI(api_key=api_key)
+                options = {"api_key": api_key}
+                if base_url is not None:
+                    options["base_url"] = base_url
+                self.client = OpenAI(**options)
             except Exception as err:
                 raise A2AConnectionError(f"Failed to connect to OpenAI API: {str(err)}")
 
